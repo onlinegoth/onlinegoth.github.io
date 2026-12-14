@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>^~^ryanjarvis.me^~^</title>
-  <link rel="icon" type="image/png" href="eye-open.png">
+  <link rel="icon" type="image/png" href="eye_open.png">
   <style>
     * {
       box-sizing: border-box;
@@ -97,7 +97,7 @@
 </head>
 <body>
   <div class="media-stage" id="mediaStage" role="button" tabindex="0" aria-label="Next media item">
-    <video id="stageVideo" autoplay muted loop playsinline src="IMG_5979~3.mp4"></video>
+    <video id="stageVideo" autoplay muted loop playsinline style="display: none;"></video>
     <img id="stageImage" src="" alt="Homepage showcase" style="display: none;">
   </div>
 
@@ -114,7 +114,6 @@
       { type: "image", src: "wnloop10_8s_flat.gif" },
       { type: "image", src: "texting.gif" },
       { type: "image", src: "rotate_liquid_water-_NExt_1280.gif" }
-      
     ];
 
     let currentIndex = 0;
@@ -133,6 +132,8 @@
         videoEl.play().catch(() => {});
       } else {
         videoEl.pause();
+        videoEl.removeAttribute("src");
+        videoEl.load();
         videoEl.style.display = "none";
         imageEl.src = item.src;
         imageEl.alt = item.alt || "";
@@ -144,6 +145,8 @@
       currentIndex = (currentIndex + 1) % playlist.length;
       showItem(currentIndex);
     }
+
+    showItem(currentIndex);
 
     stage.addEventListener("click", nextItem);
     stage.addEventListener("keydown", (event) => {
