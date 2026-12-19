@@ -30,6 +30,7 @@
       align-items: center;
       justify-content: center;
       width: 90vw;
+      max-width: 720px;
       height: 62vh;
       height: 62dvh;
       cursor: pointer;
@@ -42,28 +43,17 @@
     .media-stage video,
     .media-stage img {
       display: none;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%;
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
       border-radius: 0;
+      transform: none;
     }
 
     .media-stage .is-active {
       display: block;
-    }
-
-    .media-stage .stage-item--scale-133.is-active {
-      transform: scale(1.333);
-      transform-origin: center center;
-    }
-
-    .media-stage .stage-item--scale-150.is-active {
-      max-width: 100%;
-      max-height: 100%;
-      width: 100%;
-      height: 100%;
     }
 
     h2 {
@@ -119,11 +109,11 @@
 <body>
   <div class="media-stage" id="mediaStage" role="button" tabindex="0" aria-label="Content wheel">
     <img class="stage-item is-active" src="Main_audio_3_pingpong_clean_bevel.gif?v=1" alt="Content wheel 1">
-    <img class="stage-item stage-item--scale-150" src="pyramid_flag_bevel.gif?v=1" alt="Content wheel 2">
+    <img class="stage-item" src="pyramid_flag_bevel.gif?v=1" alt="Content wheel 2">
     <img class="stage-item" src="wnloop10_8s_flat_bevel_web.gif?v=1" alt="Content wheel 3">
-    <img class="stage-item stage-item--scale-133" src="Main_audio_4_20fps_bevel.gif?v=1" alt="Content wheel 4">
+    <img class="stage-item" src="Main_audio_4_20fps_bevel.gif?v=1" alt="Content wheel 4">
     <img class="stage-item" src="texting_bevel.gif?v=1" alt="Content wheel 5">
-    <img class="stage-item stage-item--scale-150" src="liquid_sphere_loop_2x_bevel.gif?v=1" alt="Content wheel 6">
+    <img class="stage-item" src="liquid_sphere_loop_2x_bevel.gif?v=1" alt="Content wheel 6">
     <img class="stage-item" src="Main_audio_5_2x_web.gif?v=1" alt="Content wheel 7">
     <img class="stage-item" src="Main_audio_2_hq_bevel.gif?v=1" alt="Content wheel 8">
   </div>
