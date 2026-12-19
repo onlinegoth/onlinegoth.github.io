@@ -44,7 +44,7 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background-color: rgba(255, 217, 5, 0.5);
+      background-color: rgba(255, 226, 61, 0.815);
       pointer-events: none;
     }
 
@@ -52,12 +52,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      max-width: 90vw;
-      max-height: 62vh;
-      max-height: 62dvh;
+      width: 90vw;
+      height: 62vh;
+      height: 62dvh;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
     }
 
     .media-stage video,
@@ -66,8 +67,7 @@
       width: auto;
       height: auto;
       max-width: 100%;
-      max-height: 62vh;
-      max-height: 62dvh;
+      max-height: 100%;
       object-fit: contain;
       border-radius: 0;
     }
@@ -77,19 +77,25 @@
     }
 
     .media-stage .stage-item--scale-150.is-active {
-      transform: scale(1.5);
-      transform-origin: center center;
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
     }
 
     h2 {
+      position: relative;
+      z-index: 1;
       margin: 1.5rem 0 0.75rem 0;
       font-size: 1rem;
-      font-weight: 500;
+      font-weight: 400;
       color: #ff0d00;
       text-align: center;
     }
 
     .inbox-form {
+      position: relative;
+      z-index: 1;
       display: flex;
       gap: 0.5rem;
       width: 100%;
@@ -114,7 +120,7 @@
     .inbox-form button {
       padding: 0.5rem 0.9rem;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 800;
       color: #f10000;
       background-color: #d0d7de;
       border: 1px solid #8c959f;
