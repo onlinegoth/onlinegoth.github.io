@@ -36,6 +36,7 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
     .media-stage video,
@@ -53,6 +54,11 @@
       display: block;
     }
 
+    .media-stage .stage-item--scale-133.is-active {
+      transform: scale(1.333);
+      transform-origin: center center;
+    }
+
     .media-stage .stage-item--scale-150.is-active {
       max-width: 100%;
       max-height: 100%;
@@ -65,7 +71,7 @@
       z-index: 1;
       margin: 1.5rem 0 0.75rem 0;
       font-size: 1rem;
-      font-weight: 800;
+      font-weight: 400;
       color: #ff0d00;
       text-align: center;
     }
@@ -97,7 +103,7 @@
     .inbox-form button {
       padding: 0.5rem 0.9rem;
       font-size: 0.9rem;
-      font-weight: 800;
+      font-weight: 400;
       color: #f10000;
       background-color: #d0d7de;
       border: 1px solid #8c959f;
@@ -115,7 +121,7 @@
     <img class="stage-item is-active" src="Main_audio_3_pingpong_clean.gif" alt="Homepage showcase 1">
     <img class="stage-item stage-item--scale-150" src="pyramid_flag.gif" alt="Homepage showcase 2">
     <img class="stage-item" src="wnloop10_8s_flat.gif" alt="Homepage showcase 3">
-    <img class="stage-item" src="Main_audio_4_20fps.gif" alt="Homepage showcase 4">
+    <img class="stage-item stage-item--scale-133" src="Main_audio_4_20fps.gif" alt="Homepage showcase 4">
     <img class="stage-item" src="texting.gif" alt="Homepage showcase 5">
     <img class="stage-item stage-item--scale-150" src="liquid_sphere_loop_2x.gif" alt="Homepage showcase 6">
     <img class="stage-item" src="Main_audio_5_2x_web.gif" alt="Homepage showcase 7">
