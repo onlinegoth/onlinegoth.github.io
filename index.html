@@ -39,7 +39,7 @@
 
     .media-stage video,
     .media-stage img {
-      display: block;
+      display: none;
       width: auto;
       height: auto;
       max-width: 100%;
@@ -47,6 +47,10 @@
       max-height: 62dvh;
       object-fit: contain;
       border-radius: 0;
+    }
+
+    .media-stage .is-active {
+      display: block;
     }
 
     h2 {
@@ -97,8 +101,13 @@
 </head>
 <body>
   <div class="media-stage" id="mediaStage" role="button" tabindex="0" aria-label="Next media item">
-    <video id="stageVideo" autoplay muted loop playsinline style="display: none;"></video>
-    <img id="stageImage" src="" alt="Homepage showcase" style="display: none;">
+    <img class="stage-item is-active" src="wnloop10_8s_flat.gif" alt="Homepage showcase 1">
+    <img class="stage-item" src="pyramid_flag.gif" alt="Homepage showcase 2">
+    <img class="stage-item" src="texting.gif" alt="Homepage showcase 3">
+    <img class="stage-item" src="liquid_sphere_loop_2x.gif" alt="Homepage showcase 4">
+    <img class="stage-item" src="Main_audio_5_2x_web.gif" alt="Homepage showcase 5">
+    <img class="stage-item" src="Main_audio_3_pingpong_clean.gif" alt="Homepage showcase 6">
+    <img class="stage-item" src="Main_audio_2_hq.gif" alt="Homepage showcase 7">
   </div>
 
   <h2>Hi send me an anonymous note...?</h2>
@@ -110,43 +119,29 @@
   </form>
 
   <script>
-    const playlist = [
-      { type: "image", src: "wnloop10_8s_flat.gif" },
-      { type: "image", src: "texting.gif" },
-      { type: "image", src: "rotate_liquid_water-_NExt_1280.gif" }
-    ];
-
-    let currentIndex = 0;
     const stage = document.getElementById("mediaStage");
-    const videoEl = document.getElementById("stageVideo");
-    const imageEl = document.getElementById("stageImage");
+    const items = Array.from(stage.querySelectorAll(".stage-item"));
+    let currentIndex = 0;
 
     function showItem(index) {
-      const item = playlist[index];
+      items.forEach((el, i) => {
+        const active = i === index;
+        el.classList.toggle("is-active", active);
 
-      if (item.type === "video") {
-        imageEl.style.display = "none";
-        videoEl.style.display = "block";
-        videoEl.src = item.src;
-        videoEl.load();
-        videoEl.play().catch(() => {});
-      } else {
-        videoEl.pause();
-        videoEl.removeAttribute("src");
-        videoEl.load();
-        videoEl.style.display = "none";
-        imageEl.src = item.src;
-        imageEl.alt = item.alt || "";
-        imageEl.style.display = "block";
-      }
+        if (el.tagName === "VIDEO") {
+          if (active) {
+            el.play().catch(() => {});
+          } else {
+            el.pause();
+          }
+        }
+      });
     }
 
     function nextItem() {
-      currentIndex = (currentIndex + 1) % playlist.length;
+      currentIndex = (currentIndex + 1) % items.length;
       showItem(currentIndex);
     }
-
-    showItem(currentIndex);
 
     stage.addEventListener("click", nextItem);
     stage.addEventListener("keydown", (event) => {
