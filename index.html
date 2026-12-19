@@ -11,6 +11,7 @@
     }
 
     body {
+      position: relative;
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
@@ -23,6 +24,28 @@
       background-color: #ffd905;
       color: #1f2328;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url("fence small.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: grayscale(100%);
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-color: rgba(255, 217, 5, 0.5);
+      pointer-events: none;
     }
 
     .media-stage {
@@ -51,6 +74,11 @@
 
     .media-stage .is-active {
       display: block;
+    }
+
+    .media-stage .stage-item--scale-150.is-active {
+      transform: scale(1.5);
+      transform-origin: center center;
     }
 
     h2 {
@@ -101,12 +129,12 @@
 </head>
 <body>
   <div class="media-stage" id="mediaStage" role="button" tabindex="0" aria-label="Next media item">
-    <img class="stage-item is-active" src="wnloop10_8s_flat.gif" alt="Homepage showcase 1">
-    <img class="stage-item" src="pyramid_flag.gif" alt="Homepage showcase 2">
-    <img class="stage-item" src="texting.gif" alt="Homepage showcase 3">
-    <img class="stage-item" src="liquid_sphere_loop_2x.gif" alt="Homepage showcase 4">
-    <img class="stage-item" src="Main_audio_5_2x_web.gif" alt="Homepage showcase 5">
-    <img class="stage-item" src="Main_audio_3_pingpong_clean.gif" alt="Homepage showcase 6">
+    <img class="stage-item is-active" src="Main_audio_3_pingpong_clean.gif" alt="Homepage showcase 1">
+    <img class="stage-item stage-item--scale-150" src="pyramid_flag.gif" alt="Homepage showcase 2">
+    <img class="stage-item" src="wnloop10_8s_flat.gif" alt="Homepage showcase 3">
+    <img class="stage-item" src="texting.gif" alt="Homepage showcase 4">
+    <img class="stage-item stage-item--scale-150" src="liquid_sphere_loop_2x.gif" alt="Homepage showcase 5">
+    <img class="stage-item" src="Main_audio_5_2x_web.gif" alt="Homepage showcase 6">
     <img class="stage-item" src="Main_audio_2_hq.gif" alt="Homepage showcase 7">
   </div>
 
